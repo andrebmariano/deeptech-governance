@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12W6H | Avaliação de deeptechs</title><meta name="description" content="Simulador didático do método HMA para decisões de avanço de projetos deeptech."><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><a class="skip" href="#avaliacao">Ir para a avaliação</a>
+<header><div class="shell head"><div class="brand"><span>12<span class="accent">W</span>6<span class="accent">H</span></span><small>Governança de deeptechs</small></div><nav class="head-actions" aria-label="Sobre o simulador"><a href="#metodo">Como funciona</a><button class="about-trigger" id="about-open" type="button" aria-haspopup="dialog">Sobre o 12W6H</button></nav></div></header>
+<main class="shell">
+<section class="hero"><div><p class="eyebrow">HMA / SIMULADOR DE MARCO</p><h1>O projeto está pronto<br>para avançar?</h1><p><a href="https://doi.org/10.5281/zenodo.25052746" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:0.65rem 0.9rem;border:1px solid currentColor;border-radius:0.4rem;font-weight:700">Código e dados de calibração no Zenodo ↗</a></p><p class="lede">Avalie as evidências de planejamento e as entregas de execução de uma startup deeptech. O método separa a <strong>pontuação</strong> da <strong>decisão de avanço</strong>.</p></div><div class="hero-map" aria-label="Do planejamento à decisão"><div><b>12 W</b><span>Documente o planejamento</span></div><div><b>6 H</b><span>Verifique as metas de execução</span></div><div><b>NRF</b><span>Calcule a nota e aplique as regras</span></div></div></section>
+<section class="contract" aria-labelledby="contract-title"><div class="section-label">ANTES DE PONTUAR</div><h2 id="contract-title">Defina o marco de avaliação</h2><p>Um marco é uma etapa concreta, como demonstrar um protótipo em bancada. Antes de dar as notas, combine quais evidências serão aceitas, as metas dos seis H e quais delas são críticas.</p><div class="fields"><label>Projeto ou startup <input id="project" placeholder="Ex.: Sensor industrial"></label><label>Marco avaliado <input id="milestone" placeholder="Ex.: Validar protótipo em bancada"></label></div><details><summary>Registrar o contrato do marco</summary><label class="blockLabel">Responsáveis, critérios externos e fontes de evidência<textarea id="contract" rows="3" placeholder="Ex.: responsável técnico, norma aplicável e repositório de ensaios"></textarea></label></details></section>
+<div class="work" id="avaliacao">
+<section class="evaluation" aria-labelledby="eval-title">
+<div class="section-label">AVALIAÇÃO INTERATIVA</div><h2 id="eval-title">Deslize para pontuar</h2><p>Uma barra nova está <strong>sem avaliação</strong>. Arraste, use as setas do teclado ou confirme o valor exibido. Use <strong>0</strong> só quando a ausência ou o não atendimento estiver confirmado.</p>
+<div class="examples"><span>Testar exemplo fictício</span><button id="exampleA" type="button">Bancada · WARNING</button><button id="exampleB" type="button">Marco cumprido · GO</button><button id="reset" class="mutebtn" type="button">Limpar avaliação</button></div>
+<div class="tabs" role="tablist" aria-label="Blocos da avaliação">
+<button type="button" role="tab" aria-selected="true" aria-controls="panel-0" id="tab-0">W1–W6 <span>Estratégia</span></button>
+<button type="button" role="tab" aria-selected="false" aria-controls="panel-1" id="tab-1" tabindex="-1">W7–W12 <span>Tática</span></button>
+<button type="button" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" tabindex="-1">H1–H6 <span>Execução</span></button>
+</div>
+<div id="panel-0" role="tabpanel" aria-labelledby="tab-0"></div><div id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden></div><div id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden></div>
+</section>
+<aside class="report" aria-label="Resultado da avaliação"><div class="result" id="result"><div class="section-label">RESULTADO DO MARCO</div><div class="resultMain"><div><span class="small">Pontuação NRF</span><strong id="score">—</strong><span class="outof"> / 100</span></div><span class="badge" id="badge" aria-live="polite">HOLD</span></div>
+<div class="track"><div id="scorebar"></div></div><div class="meterlabels"><span>0</span><span>50</span><span>80</span><span>90</span><span>100</span></div>
+<p id="decision"></p><p class="score-note" id="base"></p><div id="reasons" class="reasons"></div>
+<div class="parts"><div><span>Estratégia</span><strong id="strategic">— / 40</strong></div><div><span>Tática</span><strong id="tactical">— / 40</strong></div><div><span>Execução</span><strong id="control">— / 20</strong></div></div>
+<div class="progress"><progress id="progress" max="18" value="0" aria-label="Itens avaliados"></progress><span id="progress-label">0 de 18 itens avaliados</span></div>
+<button id="export" class="export" type="button">Baixar avaliação (.json)</button><p class="privacy">O simulador não envia nem salva suas respostas. Baixe o relatório antes de sair.</p></div></aside>
+</div>
+<a class="mobile-result" href="#result"><span><strong id="mobile-status">HOLD</strong> · <span id="mobile-score">NRF —</span></span><span>Ver resultado</span></a>
+<section class="method" id="metodo" aria-labelledby="method-title"><div class="section-label">DO ARTIGO À PRÁTICA</div><h2 id="method-title">Como ler o resultado</h2>
+<div class="guides"><details open><summary>O que cada valor significa?</summary><p><strong>W (0 a 5):</strong> 0 ausência confirmada; 1 hipótese sem evidência; 2 plano definido; 3 evidência inicial; 4 evidência revisada e suficiente; 5 critério atingido, com evidência revisada e limitações explícitas. A nota mede completude e rastreabilidade documental, não a qualidade intrínseca da evidência.</p><p><strong>H (0 ou 1):</strong> 0 meta comprovadamente não atingida; 1 meta comprovadamente atingida. Se não for possível verificar, deixe sem avaliar. Se não se aplicar, combine antes uma meta substituta equivalente; não redistribua os pesos.</p></details>
+<details><summary>Como a nota é calculada?</summary><p>Somam-se separadamente W1–W6 (a, 0 a 30) e W7–W12 (b, 0 a 30). O número de H atendidos é c (0 a 6).</p><p class="formula">NRF = (40a + 40b + 100c) / 30</p><p>Nota-base: FAIL de 0 a 50; WARNING acima de 50 até 80; PASS acima de 80 até 90; GO acima de 90 até 100. A classificação usa a nota exata, antes do arredondamento visual.</p></details>
+<details><summary>Quando a decisão difere da nota?</summary><ol><li>Meta H crítica, definida antes da avaliação e comprovadamente não atingida: <strong>FAIL</strong>, mesmo com dados faltantes.</li><li>Sem veto confirmado e com dados faltantes: <strong>HOLD</strong>. Não se calcula a nota global.</li><li>Em avaliações completas, qualquer bloco W com soma zero dá <strong>FAIL</strong>.</li><li>Menos de quatro H atendidos: no máximo <strong>WARNING</strong>. Qualquer W 0 ou 1, ou menos de seis H atendidos: no máximo <strong>PASS</strong>. Limites nunca elevam a classificação.</li></ol></details>
+</div><p class="scientific"><strong>Uso proposto:</strong> apoiar a revisão interna de um marco. A calibração do artigo foi sintética, não uma validação preditiva com startups reais. O resultado não é recomendação de investimento nem aprovação regulatória.</p></section>
+</main>
+<dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+  <div class="about-content">
+    <form method="dialog" class="about-close"><button type="submit" autofocus>Fechar</button></form>
+    <p class="section-label">HMA / SOBRE O MÉTODO</p>
+    <h2 id="about-title">Quem criou o 12W6H</h2>
+    <p>O 12W6H é um método de governança para revisar marcos de projetos deeptech. A ferramenta organiza as evidências para decidir se o projeto deve avançar, continuar com condições, voltar para correções ou aguardar informações.</p>
+    <h3>Autores e filiações</h3>
+    <dl class="authors">
+      <div><dt>Armando Heilmann</dt><dd>Departamento de Engenharia Elétrica, Universidade Federal do Paraná (UFPR).</dd></div>
+      <div><dt>André Bellin Mariano</dt><dd>NPDEAS; SPIIN H₂, Centro de Competência EMBRAPII UFPR em Hidrogênio de Baixa Emissão de Carbono; e Departamento de Engenharia Elétrica, Universidade Federal do Paraná (UFPR).</dd></div>
+      <div><dt>Augusto Mathias Adams</dt><dd>Programa de Pós-Graduação em Engenharia Elétrica, Universidade Federal do Paraná (UFPR).</dd></div>
+    </dl>
+    <h3>Ecossistema de inovação da UFPR</h3>
+    <div class="ecosystem">
+      <div><h4><a href="https://ufpr.br/ufpr-lanca-edital-para-empresas-integrarem-associacao-tecnologica-do-centro-de-competencia-embrapii-ufpr-em-hidrogenio/" target="_blank" rel="noopener">SPIIN H₂</a></h4><p>Centro de Competência EMBRAPII UFPR em Hidrogênio de Baixa Emissão de Carbono. Um contexto de aplicação do método são as ações de atração e criação de startups, em articulação com pesquisa, formação e colaboração com empresas.</p></div>
+      <div><h4><a href="https://eletr.ufpr.br/p/noticias%3Aprocesso_seletivo_de_extensao_i9ufpr_-_ecossistema_de_inovacao" target="_blank" rel="noopener">i9UFPR</a></h4><p>Ecossistema de inovação que conecta ensino, pesquisa e extensão e apoia projetos empreendedores, da formação à pré-incubação. O 12W6H pode apoiar a revisão de marcos nesses projetos.</p></div>
+    </div>
+    <p class="about-source"><strong>Artigo de referência:</strong> <cite>12W6H: An evidence-oriented governance model for deep-tech startup initiatives</cite>. Este simulador é didático e não substitui a avaliação técnica ou institucional.</p>
+  </div>
+</dialog>
+<footer><div class="shell"><span>12W6H / HMA • v1.1</span><span>Base: Heilmann, Mariano e Adams, <a href="https://doi.org/10.5281/zenodo.25052746" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline"><i>12W6H: An evidence-oriented governance model for deep-tech startup initiatives</i></a>, seções 3–4 e Suplemento S8.</span></div></footer></body></html>
