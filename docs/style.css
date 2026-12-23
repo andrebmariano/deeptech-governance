@@ -64,3 +64,13 @@ details{margin-top:.85rem}summary{cursor:pointer;font-weight:700;padding:.25rem 
 @media(max-width:650px){.criteria-accordion{grid-template-columns:1fr}}
 .brand>span{letter-spacing:-.035em;font-size:clamp(1.1rem,2.6vw,1.5rem)}
 @media(max-width:790px){.head{flex-wrap:wrap;padding:.65rem 0;gap:.45rem}.brand{flex:1 1 100%;min-width:0}.brand>span{white-space:normal}.head-actions{width:100%;flex-wrap:wrap;gap:.45rem .75rem;justify-content:flex-start}.head-actions>a,.about-trigger{font-size:.82rem;white-space:normal}.about-trigger{padding:.4rem .65rem}.brand small{display:none}.hero h1 br::after{content:' '}}
+
+/* Distinct, accessible guide group color bands */
+.guide-introduction{line-height:1.65;color:var(--ink);max-width:75ch;margin-bottom:1.25rem}.guide-introduction p{margin:.65rem 0}
+.guide-group{padding:clamp(.8rem,2vw,1.2rem);border-radius:.85rem;margin:1rem 0;border:1px solid var(--group-border);background:var(--group-bg);color:var(--group-ink)}
+.guide-strategic{--group-bg:#e9f2f8;--group-ink:#14344a;--group-badge:#225e87;--group-border:#c2d8e8;--group-hover:#d7e8f4}
+.guide-tactical{--group-bg:#e8f4ec;--group-ink:#174b38;--group-badge:#23734e;--group-border:#c4ddce;--group-hover:#d6eadd}
+.guide-control{--group-bg:#fff3df;--group-ink:#5b3a14;--group-badge:#94601c;--group-border:#ecd7b6;--group-hover:#f9e6c6}
+.criteria-guide .guide-group h3{color:var(--group-ink);margin:0 0 .25rem}.guide-purpose{font-size:.95rem;margin:.15rem 0 .85rem;color:var(--group-ink)}
+.guide-group .criterion-guide{border-color:var(--group-border)}.guide-group .criterion-guide summary{color:var(--group-ink)}.guide-group .guide-code{background:var(--group-badge);color:#fff}.guide-group .criterion-guide summary::after{color:var(--group-badge)}
+.guide-group .criterion-guide summary:hover{background:var(--group-hover)}.guide-group .criterion-guide[open] summary{background:var(--group-ink);color:#fff}.guide-group .criterion-guide[open] summary::after{color:#fff}.guide-group .criterion-guide[open] .guide-code{background:#fff;color:var(--group-ink)}.guide-group .guide-body strong{color:var(--group-ink)}.guide-group .criterion-guide summary:focus-visible{outline-color:var(--group-badge)}
