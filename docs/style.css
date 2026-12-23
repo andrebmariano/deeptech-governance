@@ -66,7 +66,7 @@ details{margin-top:.85rem}summary{cursor:pointer;font-weight:700;padding:.25rem 
 @media(max-width:790px){.head{flex-wrap:wrap;padding:.65rem 0;gap:.45rem}.brand{flex:1 1 100%;min-width:0}.brand>span{white-space:normal}.head-actions{width:100%;flex-wrap:wrap;gap:.45rem .75rem;justify-content:flex-start}.head-actions>a,.about-trigger{font-size:.82rem;white-space:normal}.about-trigger{padding:.4rem .65rem}.brand small{display:none}.hero h1 br::after{content:' '}}
 
 /* Distinct, accessible guide group color bands */
-.guide-introduction{line-height:1.65;color:var(--ink);max-width:75ch;margin-bottom:1.25rem}.guide-introduction p{margin:.65rem 0}
+.guide-introduction{line-height:1.65;color:var(--ink);width:100%;max-width:none;box-sizing:border-box;margin-bottom:1.25rem}.guide-introduction p{margin:.65rem 0}
 .guide-group{padding:clamp(.8rem,2vw,1.2rem);border-radius:.85rem;margin:1rem 0;border:1px solid var(--group-border);background:var(--group-bg);color:var(--group-ink)}
 .guide-strategic{--group-bg:#e9f2f8;--group-ink:#14344a;--group-badge:#225e87;--group-border:#c2d8e8;--group-hover:#d7e8f4}
 .guide-tactical{--group-bg:#e8f4ec;--group-ink:#174b38;--group-badge:#23734e;--group-border:#c4ddce;--group-hover:#d6eadd}
